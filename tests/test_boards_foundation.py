@@ -9,7 +9,6 @@ from townlight_boards.notice_export import build_board_records_export
 from townlight_boards.term_tracker import build_term_review_plan
 from townlight_boards.vacancy_tracker import build_vacancy_checklist
 
-
 client = TestClient(app, headers={"X-Townlight-Boards-Staff-Key": "test-only-key", "X-Townlight-Boards-Role": "staff"})
 
 
