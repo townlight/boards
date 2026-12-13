@@ -3,11 +3,11 @@
 import os
 from datetime import date
 
-from townlight_core import __version__ as TOWNLIGHT_CORE_VERSION
-from townlight_core.auth import staff_key_gate
 from fastapi import Depends, FastAPI, HTTPException
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel
+from townlight_core import __version__ as TOWNLIGHT_CORE_VERSION
+from townlight_core.auth import staff_key_gate
 
 from townlight_boards import __version__
 from townlight_boards.attendance_tracker import summarize_attendance
@@ -17,7 +17,6 @@ from townlight_boards.persistence import BoardRosterRepository, StoredAttendance
 from townlight_boards.public_ui import render_public_lookup_page
 from townlight_boards.term_tracker import build_term_review_plan
 from townlight_boards.vacancy_tracker import build_vacancy_checklist
-
 
 app = FastAPI(
     title='Townlight Boards',

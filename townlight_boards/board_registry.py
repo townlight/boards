@@ -4,7 +4,6 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-
 DISCLAIMER = (
     "Townlight Boards supports board and commission administration, but staff remain "
     "responsible for appointments, attendance determinations, notices, minutes, "

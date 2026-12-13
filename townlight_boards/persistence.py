@@ -10,7 +10,6 @@ from sqlalchemy import Engine, create_engine
 from townlight_boards.attendance_tracker import summarize_attendance
 from townlight_boards.board_registry import BoardRoster, build_board_registration
 
-
 metadata = sa.MetaData()
 
 board_roster_records = sa.Table(

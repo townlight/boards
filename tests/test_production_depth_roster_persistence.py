@@ -4,9 +4,8 @@ from pathlib import Path
 
 from fastapi.testclient import TestClient
 
-from townlight_boards.main import app, _dispose_roster_repository
+from townlight_boards.main import _dispose_roster_repository, app
 from townlight_boards.persistence import BoardRosterRepository
-
 
 client = TestClient(app, headers={"X-Townlight-Boards-Staff-Key": "test-only-key", "X-Townlight-Boards-Role": "staff"})
 
