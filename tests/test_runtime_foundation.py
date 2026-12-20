@@ -29,4 +29,4 @@ def test_health_endpoint_reports_versions() -> None:
     assert data["status"] == "ok"
     assert data["service"] == "townlight_boards"
     assert data["version"] == "0.2.1"
-    assert data["townlight_core_version"] == "1.3.0.dev3"
+    assert data["townlight_core_version"] == "1.3.0.dev4"
