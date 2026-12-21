@@ -1,3 +1,7 @@
+Townlight Boards
+
+Townlight Boards is the Townlight module for board and commission roster support, term tracking, vacancy tracking, attendance review, and notice/records export checklists.
+
 Windows 1.13.0.1 current release
 
 Townlight for Windows 1.13.0.1 is the current signed public beta. See the release notes and acceptance record.
@@ -16,8 +20,6 @@ Windows 1.9.1.1 improved the clerk workflows for Records, Meetings, and Code, ad
 
 Release and downloads · Acceptance and limits.
 
-Townlight Boards
-
 Shared meeting imports · Windows 1.8.1.1
 
 Windows 1.8.1.1 added shared meeting imports for 31 source families, with 34 supported source/format pairs. Installed Windows Sandbox checks exercised preview, save and durable readback using public captures and fixtures, plus the documented Townlight handoffs. These checks do not establish automatic discovery on every live portal or a complete retest of every module.
@@ -25,8 +27,6 @@ Windows 1.8.1.1 added shared meeting imports for 31 source families, with 34 sup
 All 31 sources, formats and handoffs · Installed acceptance.
 
 Windows 1.9.1.1 contained Station 0.4.4, Records 1.8.0.dev4, Townlight Runtime 0.3.3 and Meetings 1.0.6. The release acceptance summary identifies the verified workflows and the builds that produced the evidence.
-
-Townlight Boards is the Townlight module for board and commission roster support, term tracking, vacancy tracking, attendance review, and notice/records export checklists.
 
 In the Windows suite
 
@@ -83,8 +83,8 @@ License
 
 Code: Apache-2.0. See LICENSE. Documentation is CC BY 4.0.
 
-Standalone staff API authentication — unreleased source correction
+Standalone staff API authentication
 
 The standalone /api/v1/townlight_boards/ endpoints require X-Townlight-Boards-Role: staff and X-Townlight-Boards-Staff-Key: <configured secret>. Set TOWNLIGHT_BOARDS_STAFF_API_KEY in the service environment; never place the secret in URLs or public examples. Missing configuration returns 503; missing, invalid or non-staff credentials return 403. Health and the deterministic sample page remain public. This reuses Core’s staff-key contract and is not individual staff-account administration.
 
-The installed Windows suite uses its existing named staff sessions and role checks through municipal_staff.py, rather than this standalone API. This source correction is not present in the unchanged Windows 1.8.1.1 MSI.
+The installed Windows suite uses its existing named staff sessions and role checks, rather than this standalone API.
