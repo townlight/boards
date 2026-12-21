@@ -20,7 +20,7 @@ Windows 1.9.1.1 improved the clerk workflows for Records, Meetings, and Code, ad
 
 [Release and downloads](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.9.1.1) · [Acceptance and limits](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.9.1.1/ACCEPTANCE-Windows-1.9.1.1.md).
 
-## Shared meeting imports · Windows 1.8.1.1
+## Earlier release: shared meeting imports · Windows 1.8.1.1
 
 Windows 1.8.1.1 added shared meeting imports for 31 source families, with 34 supported source/format pairs. Installed Windows Sandbox checks exercised preview, save and durable readback using public captures and fixtures, plus the documented Townlight handoffs. These checks do not establish automatic discovery on every live portal or a complete retest of every module.
 
@@ -35,7 +35,7 @@ Townlight Boards helps city staff keep board and commission rosters, member term
 
 ## In the Windows suite
 
-Maintain board rosters, vacancies, terms, and attendance linked to existing Meetings records. Install the [signed Townlight Windows beta 1.13.0.1](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.1) and select the full profile. See the [staff operating guide](https://townlight.github.io/manuals/windows-staff-workflows.html#boards). The package examples below describe the standalone development interface.
+Maintain board rosters, vacancies, terms, and attendance linked to existing Meetings records. Install the [signed Townlight Windows beta 1.13.0.1](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.1) and choose the profile labeled Townlight Inspections candidate (it installs all 22 modules). See the [staff operating guide](https://townlight.github.io/manuals/windows-staff-workflows.html#boards). The package examples below describe the standalone development interface.
 
 Current state: `0.2.1` board administration foundation plus roster persistence release. Townlight Boards can optionally save board roster and attendance review records when IT configures `TOWNLIGHT_BOARDS_ROSTER_DB_URL`. Townlight Boards does not appoint members, remove members, publish official notices, provide legal advice, call live LLMs, write back to meeting systems, or update a board system of record. Staff own every decision.
 
@@ -68,10 +68,10 @@ Set `TOWNLIGHT_BOARDS_ROSTER_DB_URL` to enable local SQLAlchemy-backed board ros
 
 ```mermaid
 flowchart LR
-  Staff["Clerk / board liaison / commission staff"] --> Townlight Boards["Townlight Boards"]
-  Townlight Boards --> CivicCore["Townlight Core 1.3.0.dev4"]
-  Townlight Boards -. future handoff .-> CivicClerk["CivicClerk v0.1.0"]
-  Townlight Boards --> Export["Notice and records export checklist"]
+  Staff["Clerk / board liaison / commission staff"] --> BoardsApp["Townlight Boards"]
+  BoardsApp --> Core["Townlight Core 1.3.0.dev4"]
+  BoardsApp -. planned handoff .-> Meetings["Townlight Meetings 1.0.9"]
+  BoardsApp --> Export["Notice and records export checklist"]
 ```
 
 Townlight Boards depends on Townlight Core. Townlight Core does not depend on Townlight Boards. Townlight Boards v0.2.1 uses deterministic sample board and commission data plus optional local roster persistence; live agenda systems, appointment decisions, legal advice, official notice publication, meeting system write-back, and production board-system integrations are future work.
@@ -79,16 +79,12 @@ Townlight Boards depends on Townlight Core. Townlight Core does not depend on To
 ## Upgrading standalone PostgreSQL data
 
 Stop the old service and back up its PostgreSQL database. In the same database,
-verify that the old schema exists and the new schema does not. As the schema
-owner, run the following in a transaction, then start the upgraded service
-and check that existing records are present. The operation keeps the tables
-and data in the same database. SQLite files require no schema rename.
+verify that the old schema exists and the new schema does not. Ask the database
+owner to rename the existing application schema to the new name in one
+transaction, then start the upgraded service and check that existing records
+are present. The operation keeps the tables and data in the same database.
+SQLite files require no schema rename.
 
-```sql
-BEGIN;
-ALTER SCHEMA civicboards RENAME TO townlight_boards;
-COMMIT;
-```
 
 ## Standalone staff API authentication
 
