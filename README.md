@@ -2,7 +2,7 @@
 
 # Townlight Boards
 
-Townlight Boards is the Townlight module for board and commission roster support, term tracking, vacancy tracking, attendance review, and notice/records export checklists.
+Townlight Boards is the Townlight module for board and commission roster support, term tracking, vacancy tracking, attendance review, and notice/records export checklists. [A Fork Commons project](https://forkcommons.org/townlight.html#shipping-now).
 
 ## Windows 1.13.0.3 current release
 
