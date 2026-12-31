@@ -5,8 +5,9 @@
 ### Added
 
 - ForkCommons Agent-Ready Standard v1.0 rollout: runtime discovery endpoints (`/robots.txt`, `/llms.txt`, `/api/v1/public/openapi.json`), operator-managed public-agent policy and shared rate limit, scoped delegated Bearer tokens, `POST /api/v1/agent/mcp` JSON-RPC endpoint with `boards_health` tool, persisted audit log, human-only gate for staff/write/control routes, `install-manifest.json`, `docs/AGENT-API.md`, `docs/llms.txt`, and `tests/test_agent_ready.py`.
-- Updated pinned Townlight Core to `1.3.0.dev5` and CI workflows to the matching Core commit.
+- Updated pinned Townlight Core to `1.3.0.dev6` and CI workflows to the matching Core commit.
 - Updated README, user manual, landing page, and documentation gates for Agent-Ready parity.
+- Pinned GitHub Actions workflow references to commit SHAs and added trailing-newline (`%0A`) and root-path regression coverage for public policy, rate limiting, and MCP routing.
 
 ## 0.2.1 - Windows maintenance
 
