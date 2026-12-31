@@ -20,6 +20,8 @@
 
 Run `bash scripts/verify-release.sh` before every push or release.
 
+- Agent-Ready Standard v1.0: run `pytest tests/test_agent_ready.py -q`, `python scripts/check-townlight-core-imports.py`, and `python <forkcommons-.github>/tools/forkcommons-agent-check/agent_check.py verify-manifest install-manifest.json`. Keep `docs/AGENT-API.md`, `docs/llms.txt`, `install-manifest.json`, README, user manual, changelog, and landing page in parity with code.
+
 ## CHECK TESTS TWICE RULE (Scott, Dec 10 2026) - every project, every agent, every time
 
 Check every test twice before you run it, dispatch it, or build on it. Every time. No exceptions.
