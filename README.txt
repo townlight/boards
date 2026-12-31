@@ -32,7 +32,7 @@ In the Windows suite
 
 Maintain board rosters, vacancies, terms, and attendance linked to existing Meetings records. Install the signed Townlight Windows beta 1.13.0.3 and choose the profile labeled Townlight Inspections candidate (it installs all 23 modules). See the staff operating guide. The package examples below describe the standalone development interface.
 
-Current state: v0.2.1 board administration foundation plus roster persistence release. This repo ships a FastAPI package, health/root endpoints, documentation gates, deterministic sample board registry, term review plans, vacancy checklists, attendance summaries, optional database-backed board roster and attendance review records, notice/records export checklist, and accessible public sample UI at /townlight_boards, aligned to townlight-core==1.3.0.dev4. It does not ship live agenda systems, appointment decisions, legal advice, live LLM calls, official notice publication, meeting system write-back, or board system-of-record integrations.
+Current state: v0.2.1 board administration foundation plus roster persistence release. This repo ships a FastAPI package, health/root endpoints, documentation gates, deterministic sample board registry, term review plans, vacancy checklists, attendance summaries, optional database-backed board roster and attendance review records, notice/records export checklist, and accessible public sample UI at /townlight_boards, aligned to townlight-core==1.3.0.dev5. It does not ship live agenda systems, appointment decisions, legal advice, live LLM calls, official notice publication, meeting system write-back, or board system-of-record integrations.
 
 What Townlight Boards Does
 
@@ -78,6 +78,19 @@ Local Development
     python -m pip install -e ".[dev]"
     python -m pytest -q
     bash scripts/verify-release.sh
+
+Agent-Ready Standard v1.0
+
+Townlight Boards implements the ForkCommons Agent-Ready Standard v1.0. The tagged Windows release townlight-windows-v1.13.0.3 is Level 1 (install-manifest.json); unreleased main adds Level 3 discovery and operator controls (docs/AGENT-API.md).
+
+- Discovery: GET /robots.txt, GET /llms.txt, GET /api/v1/public/openapi.json.
+- Public routes: GET /, GET /health, GET /townlight_boards.
+- Operator controls (human staff key session only; API-only on unreleased main, dedicated UI/CLI pending): /api/v1/agent/policy, /api/v1/agent/tokens, DELETE /api/v1/agent/tokens/{id}, /api/v1/agent/audit.
+- Delegated agent MCP endpoint: POST /api/v1/agent/mcp (default off; scoped Authorization: Bearer tl_agent_... tokens; tool boards_health).
+- Human-only gates: standalone staff API routes /api/v1/townlight_boards/*, Agent Access policy/token/audit controls, and API docs (/openapi.json, /docs, /redoc) are blocked for delegated agent Bearer tokens.
+- Turning public agent access off also blocks the shared public routes / and /townlight_boards for human visitors until it is turned back on; /health and /robots.txt remain available, and staff API routes keep working. Public rate limiting uses one shared per-client bucket across discovery and the public routes (default 60 requests/minute, TOWNLIGHT_BOARDS_AGENT_RATE_LIMIT_PER_MINUTE).
+
+The standalone staff API key (TOWNLIGHT_BOARDS_STAFF_API_KEY, X-Townlight-Boards-Role: staff, X-Townlight-Boards-Staff-Key) is also the human operator session for Agent Access controls. See docs/AGENT-API.md and install-manifest.json.
 
 License
 

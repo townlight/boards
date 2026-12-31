@@ -10,6 +10,7 @@ from townlight_core import __version__ as TOWNLIGHT_CORE_VERSION
 from townlight_core.auth import staff_key_gate
 
 from townlight_boards import __version__
+from townlight_boards.agent_ready import mount_boards_agent_ready
 from townlight_boards.attendance_tracker import summarize_attendance
 from townlight_boards.board_registry import build_board_registration
 from townlight_boards.notice_export import build_board_records_export
@@ -244,3 +245,6 @@ def _stored_attendance_response(stored: StoredAttendanceReview) -> dict[str, obj
         "disclaimer": stored.disclaimer,
         "created_at": stored.created_at.isoformat(),
     }
+
+
+mount_boards_agent_ready(app)

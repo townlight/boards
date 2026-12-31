@@ -34,6 +34,11 @@ required=(
   "townlight_boards/attendance_tracker.py"
   "townlight_boards/notice_export.py"
   "townlight_boards/public_ui.py"
+  "townlight_boards/agent_ready.py"
+  "install-manifest.json"
+  "docs/AGENT-API.md"
+  "docs/llms.txt"
+  "tests/test_agent_ready.py"
 )
 
 echo "==> Required-artifact check"
