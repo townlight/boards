@@ -17,16 +17,16 @@ Townlight Boards implements the [ForkCommons Agent-Ready Standard v1.0](https://
 | Public/MCP rate limit (per client IP or token/min) | `60` (`1..=600`) | `TOWNLIGHT_BOARDS_AGENT_RATE_LIMIT_PER_MINUTE` | Falls back to `60` (warning logged) |
 | Agent Access sidecar path | Platform default (see below) | `TOWNLIGHT_BOARDS_AGENT_ACCESS_PATH` | Overrides profile/testing defaults |
 
-The sidecar path resolves in this order: `TOWNLIGHT_BOARDS_AGENT_ACCESS_PATH`, `TOWNLIGHT_PROFILE_ROOT/agent-access/townlight-boards.json`, a per-process temporary file when `TOWNLIGHT_BOARDS_TESTING=1`, `%LOCALAPPDATA%\CivicSuite\agent-access\townlight-boards.json` on Windows, and `~/.local/state/townlight/agent-access/townlight-boards.json` on Linux/macOS. A corrupt sidecar is quarantined (`*.corrupt.<timestamp>`) and fails closed (`public_agents_enabled=false`, `delegated_agents_enabled=false`, `ai_training_allowed=false`).
+The sidecar path resolves in this order: `TOWNLIGHT_BOARDS_AGENT_ACCESS_PATH`, `TOWNLIGHT_PROFILE_ROOT/agent-access/townlight-boards.json`, a per-process temporary file when `TOWNLIGHT_BOARDS_TESTING=1`, `%LOCALAPPDATA%\CivicSuite\agent-access\townlight-boards.json` on Windows, and `~/.local/state/townlight/agent-access/townlight-boards.json` on Linux/macOS. The directory that holds the sidecar must be writable by the service account; if the sidecar file cannot be created, the application fails to start. A corrupt sidecar is quarantined (`*.corrupt.<timestamp>`) and fails closed (`public_agents_enabled=false`, `delegated_agents_enabled=false`, `ai_training_allowed=false`).
 
 ## Runtime Discovery Endpoints (unreleased `main`)
 
 | Method & Path | Purpose |
 | :--- | :--- |
-| `GET/HEAD /health` | JSON liveness probe (`{"status":"ok","service":"townlight_boards","version":"0.2.1","townlight_core_version":"1.3.0.dev5"}`); always available |
-| `GET/HEAD /robots.txt` | Crawler rules with `Content-Signal` matching active policy and `Allow` before `Disallow`; always available |
-| `GET/HEAD /llms.txt` | Plain-Markdown overview, public routes, operator controls, and human-only gates (`403 public_agents_disabled` when off) |
-| `GET/HEAD /api/v1/public/openapi.json` | Filtered OpenAPI 3.1 schema containing only public GET routes, with security schemes and requirements stripped (`403` when off) |
+| `GET /health` | JSON liveness probe (`{"status":"ok","service":"townlight_boards","version":"0.2.1","townlight_core_version":"1.3.0.dev5"}`); always available |
+| `GET /robots.txt` | Crawler rules with `Content-Signal` matching active policy and `Allow` before `Disallow`; always available |
+| `GET /llms.txt` | Plain-Markdown overview, public routes, operator controls, and human-only gates (`403 public_agents_disabled` when off) |
+| `GET /api/v1/public/openapi.json` | Filtered OpenAPI 3.1 schema containing only public GET routes, with security schemes and requirements stripped (`403` when off) |
 
 ## Public Read-Only Routes (enforced by public-agent policy and rate limit)
 

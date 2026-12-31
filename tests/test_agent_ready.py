@@ -92,6 +92,8 @@ def test_discovery_endpoints_and_public_openapi() -> None:
     assert "host module supplies operator UI controls" not in llms.text
     assert "## Operator Control Surface Status" in llms.text
     assert "Turning public agent access off also returns 403" in llms.text
+    assert "Board registry, term, vacancy, attendance, and records-export staff API routes" in llms.text
+    assert "API docs (`/openapi.json`, `/docs`, `/redoc`) are blocked for agent Bearer tokens." in llms.text
 
     public_openapi = client.get("/api/v1/public/openapi.json")
     assert public_openapi.status_code == 200
@@ -343,18 +345,23 @@ def test_human_only_gate_blocks_agent_tokens_on_staff_and_write_routes() -> None
         ("POST", "/api/v1/townlight_boards/terms"),
         ("POST", "/api/v1/townlight_boards/vacancies"),
         ("POST", "/api/v1/townlight_boards/attendance"),
+        ("GET", "/api/v1/townlight_boards/attendance/att-001"),
         ("POST", "/api/v1/townlight_boards/export"),
         ("GET", "/api/v1/agent/policy"),
+        ("PUT", "/api/v1/agent/policy"),
         ("GET", "/api/v1/agent/tokens"),
+        ("POST", "/api/v1/agent/tokens"),
+        ("DELETE", "/api/v1/agent/tokens/tok-001"),
         ("GET", "/api/v1/agent/audit"),
         ("GET", "/openapi.json"),
         ("GET", "/docs"),
+        ("GET", "/redoc"),
     ):
         response = agent_client.request(
             method,
             path,
             headers=agent_headers,
-            json={} if method == "POST" else None,
+            json={} if method in {"POST", "PUT"} else None,
         )
         assert response.status_code == 403, f"{method} {path} returned {response.status_code}"
         assert response.json()["detail"] == "This operation requires a human operator session."

@@ -188,6 +188,12 @@ def _make_llms_wrapper(original: Any) -> Any:
             "Municipal publication windows, policy changes, and token administration",
             "Policy changes and token administration",
         )
+        text = text.replace(
+            "- Policy changes and token administration require an authenticated human operator session and are blocked for agent Bearer tokens.",
+            "- Policy changes and token administration require an authenticated human operator session and are blocked for agent Bearer tokens.\n"
+            "- Board registry, term, vacancy, attendance, and records-export staff API routes (`/api/v1/townlight_boards/*`) require the standalone staff key session and are blocked for agent Bearer tokens.\n"
+            "- API docs (`/openapi.json`, `/docs`, `/redoc`) are blocked for agent Bearer tokens.",
+        )
         if "## Operator Control Surface Status" not in text:
             text = text.rstrip("\n") + "\n" + _LLMS_STATUS_SECTION
         return PlainTextResponse(
