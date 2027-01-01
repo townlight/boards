@@ -41,7 +41,7 @@ Current state: `0.2.1` board administration foundation plus roster persistence r
 
 ## For IT and Technical Staff
 
-Townlight Boards is a FastAPI Python package pinned to `townlight-core==1.3.0.dev5`. The current runtime exposes:
+Townlight Boards is a FastAPI Python package pinned to `townlight-core==1.3.0.dev6`. The current runtime exposes:
 
 - `GET /`
 - `GET /health`
@@ -69,7 +69,7 @@ Set `TOWNLIGHT_BOARDS_ROSTER_DB_URL` to enable local SQLAlchemy-backed board ros
 ```mermaid
 flowchart LR
   Staff["Clerk / board liaison / commission staff"] --> BoardsApp["Townlight Boards"]
-  BoardsApp --> Core["Townlight Core 1.3.0.dev5"]
+  BoardsApp --> Core["Townlight Core 1.3.0.dev6"]
   BoardsApp -. planned handoff .-> Meetings["Townlight Meetings 1.0.9"]
   BoardsApp --> Export["Notice and records export checklist"]
 ```
